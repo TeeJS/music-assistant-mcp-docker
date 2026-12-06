@@ -268,3 +268,22 @@ class FavoritesPayload(BaseModel):
     tracks: list[MediaBrief] = []
     playlists: list[MediaBrief] = []
     radio: list[MediaBrief] = []
+
+
+class DiscoverPayload(BaseModel):
+    """Result of ma_discover."""
+
+    ok: bool = True
+    error: str | None = None
+    error_code: str | None = Field(
+        default=None, description="missing_parameter, not_found or invalid_uri"
+    )
+    action: str | None = None
+    source: MediaBrief | None = Field(
+        default=None, description="The artist or genre the results are for"
+    )
+    total: int | None = Field(default=None, description="Total matches, when known")
+    offset: int = 0
+    limit: int = 0
+    has_more: bool = False
+    items: list[MediaBrief] = []

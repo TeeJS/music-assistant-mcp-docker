@@ -25,7 +25,7 @@ speaker, group rooms, manage queues, search every provider, and build playlists,
 | 🔊 **Speakers & rooms** | See every player, set or nudge volume, group rooms for synced multi-room audio, switch inputs, make announcements |
 | ▶️ **Playback** | Play, pause, skip, seek, and start any artist, album, track, playlist or radio station |
 | 📜 **Queues** | Inspect what's up next, shuffle/repeat, reorder or remove items, move playback to another room |
-| 🔎 **Discovery** | Search across all your providers (Spotify, Apple Music, Subsonic, radio...) and browse their libraries |
+| 🔎 **Discovery** | Search across all your providers (Spotify, Apple Music, Subsonic, radio...), browse their libraries, find an artist's top tracks and similar artists, explore genres, and see what's new or recently played |
 | 💿 **Playlists** | Create playlists, add tracks in order, insert, move, remove, rename, set a cover image, delete |
 | ⭐ **Favorites** | Favorite tracks, albums, artists, playlists and stations, list them, or save the song that's playing |
 
@@ -45,6 +45,8 @@ and every change returns an assertable `ok` result with a machine-readable `erro
 > *"Move the music from the living room to the kitchen."*
 >
 > *"I love this song, save it."*
+>
+> *"Play something like Bon Iver."*
 
 ## 🚀 Quick start
 
@@ -195,6 +197,7 @@ is never baked into the image.
 |---|---|
 | `ma_search` | Search for artists, albums, tracks, playlists, or radio stations |
 | `ma_browse` | Browse provider content hierarchically (album URIs list their tracks) |
+| `ma_discover` | An artist's `top_tracks` or `similar_artists`, `genres` and `genre_tracks`, `recently_added`, `recently_played` (per player, last N hours) |
 
 ### 💿 Playlists
 
@@ -275,6 +278,15 @@ ma_edit_playlist(
 )  # → c, a, b
 ```
 
+**Play something like an artist**
+
+```python
+ma_search(query="Bon Iver", media_types=["artist"])  # → library://artist/195
+ma_discover(action="similar_artists", artist="library://artist/195")
+ma_discover(action="top_tracks", artist="apple_music://artist/445959577")
+ma_play_media(queue_id="kitchen", media=["...://track/a", "...://track/b"])
+```
+
 **Favorites**
 
 ```python
@@ -301,7 +313,7 @@ ma_transfer_queue(
 | `player_id` | A speaker, e.g. `living_room` | `ma_list_players` |
 | `queue_id` | A player's queue (usually the same as `player_id`) | `ma_list_players` |
 | `item_id` | A track in a queue | `ma_queue` |
-| URI | A media item, e.g. `spotify://track/abc123` | `ma_search`, `ma_browse` |
+| URI | A media item, e.g. `spotify://track/abc123` | `ma_search`, `ma_browse`, `ma_discover` |
 | `position` | A track's 1-based place in a playlist (shifts after edits) | `ma_playlist` |
 
 > [!TIP]
