@@ -9,7 +9,8 @@ dist/
 build/
 .env
 .env.local
-.mise.local.toml
+.mise.toml
+*.local.toml
 tests/
 integration_tests/
 backups/

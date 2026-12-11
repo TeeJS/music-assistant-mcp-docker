@@ -1,5 +1,5 @@
 # Stage 1: Build with uv
-FROM python:3.11-slim-bookworm AS builder
+FROM python:3.13-slim-bookworm AS builder
 
 # Install uv
 COPY --from=ghcr.io/astral-sh/uv:latest /uv /usr/local/bin/uv
@@ -10,7 +10,7 @@ WORKDIR /app
 COPY pyproject.toml uv.lock ./
 
 # Create venv using the system Python so paths match the runtime stage
-RUN uv venv .venv && uv sync --frozen --no-install-project
+RUN uv venv .venv && uv sync --frozen --no-dev --no-install-project
 
 # Copy source code and README (needed by hatchling for metadata)
 COPY src/ src/
@@ -18,10 +18,10 @@ COPY README.md ./
 
 # Install the project itself (--no-editable so it copies into site-packages
 # rather than linking back to src/ which won't exist in the runtime stage)
-RUN uv sync --frozen --no-editable
+RUN uv sync --frozen --no-dev --no-editable
 
 # Stage 2: Slim runtime
-FROM python:3.11-slim-bookworm
+FROM python:3.13-slim-bookworm
 
 WORKDIR /app
 
